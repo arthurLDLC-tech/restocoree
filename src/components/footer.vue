@@ -28,7 +28,7 @@ import facebookLogo from '../assets/Facebook_Logo_2023.png'
 
 <style scoped>
 .footer {
-  background-color: #333;
+  background-color: var(--color-text-darker);
   color: #fff;
   padding: 2rem 1rem;
   margin-top: 3rem;
@@ -60,6 +60,10 @@ import facebookLogo from '../assets/Facebook_Logo_2023.png'
 
 .social-links a:hover .social-icon {
   transform: scale(1.1);
+}
+
+.social-links a:hover {
+  color: var(--color-accent-red);
 }
 
 .contact-info a {

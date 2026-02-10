@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'KERIS KEDU Line';
+    src: url('KERISKEDU_Line.woff2') format('woff2'),
+        url('KERISKEDU_Line.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+

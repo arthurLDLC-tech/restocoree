@@ -1,25 +1,24 @@
 <script setup>
 import { ref } from 'vue'
 
-const phoneNumber = ref('+33 1 23 45 67 89')
+const phoneNumber = ref('07 81 53 85 36')
 const menuItems = ref([
-  { name: 'Accueil', link: '#' },
-  { name: 'Epicerie', link: '#' },
-  { name: 'Services', link: '#' }
+  { name: 'Accueil', link: '/' },
+  { name: 'Epicerie', link: '/epicerie' },
+  { name: 'Services', link: '/services' }
 ])
 </script>
 
 <template>
   <nav class="navbar">
     <div class="navbar-container">
-        <!-- Logo or Brand Name (Optional - but good for structure) -->
       <div class="navbar-brand">
-        Site Coréen
+        SSAM CORÉE
       </div>
 
       <ul class="navbar-menu">
         <li v-for="item in menuItems" :key="item.name" class="navbar-item">
-          <a :href="item.link" class="navbar-link">{{ item.name }}</a>
+          <router-link :to="item.link" class="navbar-link">{{ item.name }}</router-link>
         </li>
       </ul>
 
@@ -32,15 +31,15 @@ const menuItems = ref([
 
 <style scoped>
 .navbar {
-  background-color: #ffffff;
+  background-color: var(--color-bg-light);
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  padding: 1rem 2rem;
+  padding: 0.5rem 2rem;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  font-family: 'Inter', sans-serif; /* Example font */
+  font-family: 'KERIS KEDU Line', sans-serif;
 }
 
 .navbar-container {
@@ -52,9 +51,12 @@ const menuItems = ref([
 }
 
 .navbar-brand {
-  font-size: 1.5rem;
+  font-family: 'Borel', cursive;
+  font-size: 2rem;
   font-weight: bold;
-  color: #333;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
 .navbar-menu {
@@ -67,14 +69,14 @@ const menuItems = ref([
 
 .navbar-link {
   text-decoration: none;
-  color: #555;
+  color: var(--color-text-dark);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.2rem;
   transition: color 0.3s ease;
 }
 
 .navbar-link:hover {
-  color: #42b883; /* Vue Green as accent */
+  color: var(--color-accent-red);
 }
 
 .navbar-contact {
@@ -86,7 +88,7 @@ const menuItems = ref([
   text-decoration: none;
   font-weight: bold;
   color: #ffffff;
-  background-color: #42b883; /* Vue Green */
+  background-color: var(--color-accent-dark-red);
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-size: 1rem;
@@ -94,6 +96,6 @@ const menuItems = ref([
 }
 
 .phone-number:hover {
-  background-color: #3aa876;
+  background-color: var(--color-accent-red);
 }
 </style>
